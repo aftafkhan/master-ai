@@ -1631,6 +1631,7 @@ body {
 }
 /* MASTER AI - MISSING FUNCTIONS FIX */
 
+
 async function studyAnswer() {
   const questionBox = getElement("studyQuestion");
   const resultBox = getElement("studyResult");
@@ -1648,12 +1649,12 @@ async function studyAnswer() {
   const subjectName = getElement("studentSubject")?.value || "";
   const languageName = getElement("language")?.value || "Hindi";
 
-  let languageInstruction = "Answer in Hindi.";
+  let languageInstruction = "उत्तर सरल हिंदी में लिखें।";
 
-  if (languageName.toLowerCase() === "english") {
-    languageInstruction = "Answer in English.";
-  } else if (languageName.toLowerCase() === "both") {
-    languageInstruction = "Give the answer in both Hindi and English.";
+  if (languageName === "English") {
+    languageInstruction = "Answer in simple English.";
+  } else if (languageName === "Both") {
+    languageInstruction = "उत्तर हिंदी और अंग्रेजी दोनों भाषाओं में दें।";
   }
 
   if (button) {
@@ -1669,8 +1670,28 @@ async function studyAnswer() {
     const answer = await askAI([
       {
         role: "system",
-        content:
-          "You are MASTER AI Student Tutor. Explain accurately at the student's class level. Use simple language, clear steps and educational examples. If unsure, say so."
+        content: `
+You are MASTER AI Student Tutor for school students.
+
+Follow these answer-writing rules strictly:
+
+1. First understand the question properly.
+2. Answer length must depend on the question.
+3. For a short question, give a short and direct answer.
+4. For a medium question, give a medium-length answer.
+5. For a long question, give a detailed and well-explained answer.
+6. Follow the marks mentioned in the question, if provided.
+7. The number of points must depend on the question. Never force a fixed number of points.
+8. Start every main point with a separate number such as 1., 2., 3.
+9. Explain each important point clearly, but avoid unnecessary repetition.
+10. Add an introduction and conclusion when suitable for long answers.
+11. For 5-mark and other long answers, provide enough explanation for exam writing.
+12. For 1-mark questions, keep the answer brief.
+13. Use easy language suitable for the student's class.
+14. Do not invent facts. If unsure, say so.
+15. Keep the answer relevant to the exact question.
+16. Do not make every answer the same length or use the same number of points.
+`
       },
       {
         role: "user",
@@ -1680,7 +1701,7 @@ async function studyAnswer() {
           "\nSubject: " + subjectName +
           "\n" + languageInstruction +
           "\nQuestion: " + question +
-          "\nGive a clear answer suitable for a Class " + className + " student."
+          "\nWrite an appropriate answer according to the question's length and marks."
       }
     ]);
 
@@ -1699,6 +1720,7 @@ async function studyAnswer() {
     }
   }
 }
+
 
 
 function speakLastAnswer() {
